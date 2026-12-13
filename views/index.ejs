@@ -1,0 +1,30 @@
+<%- include('partials/header',{title:'Internship workspace'}) %>
+<% const skills = sections.flatMap(s=>s.fields).find(f=>f.name==='skills').options;
+const represented = new Set(records.map(r=>r.domain)).size; %>
+<main id="main">
+<section class="hero"><div class="container hero-grid"><div class="intro"><p class="project-label"><span></span> INTERNSHIP PROJECT <b>/</b> LEVEL 03</p>
+<h1>Your internship<br>journey <em>starts here.</em></h1><p class="hero-copy">Explore technical domains, build your applicant profile, and follow your progress in one internship workspace.</p>
+<div class="actions"><a class="btn btn-primary" href="/registration">Get started <i class="bi bi-arrow-right"></i></a><a class="btn btn-outline-secondary" href="/features">Explore features</a></div><small class="demo-line"><i class="bi bi-info-circle"></i> Educational demo · Fictional applicants only</small></div>
+<div class="studio"><div class="studio-head"><span><i class="bi bi-terminal"></i> workspace.preview</span><span class="window-dots" aria-hidden="true">● ● ●</span></div>
+<div class="studio-body"><p class="micro"><i class="live-dot"></i> LIVE SESSION</p><h2>Workspace overview</h2>
+<div class="preview-pair"><div><i class="bi bi-people"></i><strong><%= records.length %></strong><small>Registrations</small></div><div><i class="bi bi-grid"></i><strong><%= catalog.length %></strong><small>Demo domains</small></div></div>
+<div class="preview-row"><span><i class="bi bi-hdd-stack"></i> Registration storage</span><b>In memory</b></div>
+<div class="preview-row"><span><i class="bi bi-diagram-3"></i> Domains selected</span><b><%= represented %> / <%= catalog.length %></b></div></div>
+<div class="studio-foot"><span><i class="bi bi-git"></i> main</span><span>InternConnect Nexus</span></div></div></div></section>
+<div class="container"><div class="metric-strip"><% for(const [icon,label,value] of [['people','Demo registrations',records.length],['grid','Available domains',catalog.length],['braces','Technical skills',skills.length],['check2-circle','Registration status',records.length ? 'Confirmed' : 'Awaiting entry']]) { %><div><i class="bi bi-<%= icon %>"></i><div><strong><%= value %></strong><small><%= label %></small></div></div><% } %></div>
+<section id="features" class="section"><p class="eyebrow">WORKSPACE FEATURES</p><h2>Inside the portal</h2>
+<div class="row g-3"><% for(const [icon,title,copy] of [
+['ui-checks-grid','Smart Registration','Build your profile in four guided steps.'],['activity','Real-Time Validation','See field feedback as you complete your application.'],['shield-check','Secure Input Handling','Server checks validate each submission and flag duplicates.'],['phone','Responsive Experience','Move from a phone to a desktop with flexible layouts.'],['layout-sidebar-inset','Registration Dashboard','Review session totals and domain activity.'],['patch-check','Instant Confirmation','Receive a personal receipt with your registration ID.']]) { %><div class="col-md-6 col-lg-4"><article class="card tile"><i class="tile-icon bi bi-<%= icon %>"></i><h3><%= title %></h3><p><%= copy %></p></article></div><% } %></div></section>
+<section id="domains" class="section"><p class="eyebrow">INTERNSHIP DOMAINS</p><h2>Choose your direction</h2><p>Practice categories for this educational demo. No recruitment or verified openings.</p><div class="domain-grid"><% for(const [name,icon,copy,tech] of catalog) { %><article class="card tile domain"><i class="tile-icon bi bi-<%= icon %>"></i><h3><%= name %></h3><p><%= copy %></p><small><%= tech %></small><a href="/registration?domain=<%= encodeURIComponent(name) %>" aria-label="Register for <%= name %>">Register <i class="bi bi-arrow-up-right"></i></a></article><% } %></div></section>
+<section id="process" class="section"><p class="eyebrow">HOW IT WORKS</p><h2>From exploration to confirmation</h2><ol class="steps"><% for(const item of ['Explore internship domains','Complete your profile','Validate and submit','Receive your confirmation']) { %><li><%= item %></li><% } %></ol></section>
+<section class="section stack"><h2>Technology stack</h2><div><% for(const tech of ['HTML5','CSS3','Bootstrap 5','JavaScript','Node.js','Express.js','EJS']){ %><span><%= tech %></span><% } %></div></section>
+<section class="section faq"><p class="eyebrow">HELP CENTER</p><h2>Frequently asked questions</h2>
+<div id="questions" class="accordion"><% for(const [i,[q,a]] of [
+['How do I register?','Choose a domain, complete all required fields with fictional details, and submit for a receipt.'],
+['Where is my registration stored?','Records live in server memory for the current session and clear when the server restarts.'],
+['What happens if a field is invalid?','The form highlights the field. The server also checks all values and rejects duplicate email addresses.'],
+['Which domains can I select?','Choose from the demo domains listed above, including the original Data Analytics track.'],
+['Can I use my phone?','Yes. The form stacks vertically and the dashboard table scrolls horizontally on small screens.'],
+['Does registration apply for a real internship?','This is an educational project built for the Cognifyz internship curriculum. It does not send applications to employers.']].entries()) { %><div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-<%= i %>" aria-controls="faq-<%= i %>" aria-expanded="false"><%= q %></button></h3><div id="faq-<%= i %>" class="accordion-collapse collapse" data-bs-parent="#questions"><div class="accordion-body"><%= a %></div></div></div><% } %></div></section>
+<section class="cta"><div><h2>Ready to build your profile?</h2><p>Choose a domain and register your first demo applicant.</p></div><a class="btn btn-light" href="/registration">Start registration <i class="bi bi-arrow-right"></i></a></section>
+<details id="inline-form"><summary>Register on this page</summary><%- include('partials/form') %></details></div></main><%- include('partials/footer') %>

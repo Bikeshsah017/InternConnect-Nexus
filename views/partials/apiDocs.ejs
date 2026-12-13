@@ -1,0 +1,16 @@
+<section class="panel" id="docs"><h2>Local REST API</h2><p>Base path <code>/api/v1</code>. Send JSON for writes. Use the UUID returned by creation wherever a path contains <code>:id</code>.</p>
+<% for(const [method,path,description] of [
+ ['GET','/health','Check API availability and server time.'],['GET','/domains','List available tracks and skills.'],
+ ['GET','/dashboard/stats','Read session counts, distributions and recent activity.'],['GET','/registrations','List matching records with pagination metadata.'],
+ ['POST','/registrations','Create a fictional registration. The server assigns Pending status.'],['GET','/registrations/:id','Read a single registration.'],
+ ['PUT','/registrations/:id','Replace the editable profile using the full creation body. Include status to change it.'],
+ ['PATCH','/registrations/:id','Update domain, applicable track fields, experience, hours, skills or status.'],['DELETE','/registrations/:id','Remove the specified registration.']]){ %>
+<article class="border-top py-3"><strong class="api-method"><%=method%></strong> <code>/api/v1<%=path%></code> <button class="btn btn-sm btn-outline-secondary" data-copy="url">Copy URL</button><p><%=description%></p></article><% } %>
+<h2>List parameters</h2><p><code>search</code> matches applicant name, UUID, display ID or domain. Use <code>domain</code>, <code>experience</code>, <code>status</code> and <code>mode</code> for exact matches. Sort by <code>createdAt</code>, <code>updatedAt</code> or <code>fullName</code> with <code>order=asc</code> or <code>desc</code>. Pages start at 1. Allowed sizes are 5, 10, 20 and 50. Defaults are newest first and 10 per page.</p>
+<h2>Create or replace a registration</h2><p>The example contains the required fields for this track. Phone, focus, GitHub and portfolio URLs are optional. The wizard shows additional required fields for Full Stack, AI, Cloud and Design.</p>
+<pre><%= JSON.stringify(exampleRegistration,null,2) %></pre><button data-copy="body" class="btn btn-outline-secondary">Copy example</button>
+<h2 class="mt-4">Update review status</h2><pre>{"status":"Under Review"}</pre><button data-copy="body" class="btn btn-outline-secondary">Copy example</button>
+<h2 class="mt-4">Response examples</h2><pre>{"success":true,"message":"Registrations retrieved.","data":[],"metadata":{"page":1,"pages":1,"total":0,"size":10}}</pre>
+<pre>{"success":false,"message":"This email is already registered.","errors":{"email":"This email is already registered."}}</pre>
+<p>Successful reads, updates and deletes return 200. Creation returns 201 and a Location header. Invalid input returns 400, missing records 404, duplicate emails 409, oversized bodies 413 and unsupported media 415. An unexpected server failure returns 500.</p>
+<a href="/postman.json" download="InternConnect-Nexus.postman_collection.json">Download Postman collection</a></section>

@@ -1,0 +1,30 @@
+@media(min-width:576px) {
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .wide { grid-column:1/-1 }
+  .steps { grid-template-columns:repeat(2,1fr) }
+  .receipt dl>div { display:grid; grid-template-columns:165px 1fr; gap:12px }
+}
+@media(min-width:768px) {
+  .hero-grid,.layout { grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) }
+  .layout { grid-template-columns:minmax(200px,.47fr) minmax(0,1fr) }
+  .layout aside { position:sticky; top:90px }
+  .metric-strip,.steps,.dash-stats { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .steps li:not(:last-child):after { content:""; position:absolute; top:20px; left:54px; right:2px; height:1px; background:var(--line) }
+  .footer-grid { grid-template-columns:1.3fr .7fr 1fr }
+}
+@media(min-width:1200px) {
+  .dashboard { grid-template-columns:245px minmax(0,1fr) }
+  .side .offcanvas-body { position:sticky; top:90px; border-right:1px solid var(--line) }
+}
+@media(max-width:1199.98px) {
+  .navbar-collapse { max-height:calc(100dvh - 80px); overflow-y:auto }
+  .navbar-collapse.show { padding-bottom:12px }
+}
+@media(max-width:575.98px) {
+  .metric-strip>div { align-items:flex-start; gap:7px }
+  .metric-strip i { width:28px; font-size:.9rem }
+  .studio { width:100% }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after { scroll-behavior:auto!important; animation:none!important; transition:none!important }
+}

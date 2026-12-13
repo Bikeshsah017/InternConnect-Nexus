@@ -1,0 +1,22 @@
+{
+  "fullName": "Alex Morgan",
+  "displayName": "Alex",
+  "email": "alex@example.com",
+  "college": "Northbridge University",
+  "course": "BSc",
+  "specialization": "Computer science",
+  "year": "Year 2",
+  "semester": "3",
+  "graduation": "2028",
+  "domain": "Frontend Development",
+  "experience": "Beginner",
+  "duration": "8 weeks",
+  "hours": 10,
+  "mode": "Remote",
+  "skills": [
+    "CSS",
+    "HTML"
+  ],
+  "motivation": "I would like to build accessible forms for fictional applicants.",
+  "terms": "accepted"
+}

@@ -1,0 +1,11 @@
+<% const title=features?'Application features':'About InternConnect Nexus'; %>
+<%- include('partials/header',{title}) %>
+<main id="main" class="container page"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <%= features?'Features':'About' %></nav>
+<h1><%= title %></h1>
+<% if(features){ %><div class="row g-3"><% for(const [icon,title,copy] of [
+['ui-checks','Guided registration','Complete four steps with feedback on each field. Your chosen course and domain determine the available options.'],
+['eye','Live profile preview','Watch your fictional profile take shape as you choose skills, a domain and an internship schedule.'],
+['bar-chart','Interactive dashboard','Explore session records by domain, experience and status. Search, sort and page through the results.']
+]){ %><div class="col-md-4"><article class="card tile"><i class="tile-icon bi bi-<%= icon %>"></i><h2><%= title %></h2><p><%= copy %></p></article></div><% } %></div>
+<% } else { %><article class="panel"><h2>Full Stack Development Internship</h2><p>Bikesh Sah built this local educational portal for Level 3 of the Cognifyz IT Solutions Pvt. Ltd. internship. Task 5 connects the registration wizard and dashboard to a local REST API.</p><h2>Working with fictional data</h2><p>Use invented applicants and demonstration passwords. Registrations live in server memory until restart. The password exercise creates no account.</p></article><% } %>
+<a class="btn btn-primary mt-4" href="/registration">Start registration</a></main><%- include('partials/footer') %>

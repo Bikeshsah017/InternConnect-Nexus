@@ -1,0 +1,30 @@
+<div class="layout"><aside><div class="panel overview"><p class="eyebrow">APPLICATION GUIDE</p><h2>Your application</h2>
+<ol><% for (const [i,s] of sections.entries()) { %><li><a href="#section-<%= i %>"><span><%= i+1 %></span><%= s.title %></a></li><% } %></ol>
+<div id="completion" hidden><div class="split"><strong>Form completion</strong><output id="percent">0%</output></div><div class="progress"><div class="progress-bar"></div></div><progress class="visually-hidden" max="100" value="0" aria-label="Form completion"></progress></div></div>
+<section class="panel live-preview" hidden><h2>Live preview</h2><dl id="preview"></dl></section><div class="note"><strong><i class="dot"></i> Local demonstration</strong><p>Use fictional details only. Records stay in server memory and clear on restart.</p><a href="/dashboard">View demo records →</a></div></aside>
+<form id="registration" autocomplete="off" data-schema="<%= JSON.stringify(sections.flatMap(s=>s.fields)) %>" method="post" action="/submit" novalidate>
+<% if(Object.keys(errors).length) { %><p class="alert alert-danger" role="alert"><%= errors.form || 'Review the highlighted fields before submitting.' %></p><% } %>
+<% for(const [i,section] of sections.entries()) { %>
+<section id="section-<%= i %>" class="panel"><div class="section-head"><span class="icon" aria-hidden="true"><i class="bi bi-<%= ({case:'briefcase',person:'person',book:'book'})[section.icon] || section.icon %>"></i></span><h2><%= section.title %></h2></div>
+<% if(i===3){ %><p>Use a fictional password for this educational validation exercise. The rule-based meter cannot guarantee password security.</p><div id="review" hidden></div><% } %>
+<div class="grid"><% for(const f of section.fields) {
+const n=f.name, val=values[n] || '', grouped=['checkbox','radio'].includes(f.type), required=!f.optional;
+%><div class="field <%= grouped || ['terms','textarea'].includes(f.type) ? 'wide' : '' %>" data-key="<%= n %>" data-required="<%= required %>" data-state="<%= errors[n] ? 'invalid' : '' %>">
+<% if(grouped) { %><fieldset aria-describedby="<%= n %>-error"><legend><%= f.label %> <% if(n==='skills'){ %><small id="skillCount"></small><% } %></legend><% if(n==='skills'){ %><label hidden id="skill-search-label">Search skills<input type="search" id="skillSearch" class="form-control"></label><div id="skillTags"></div><% } %><div class="choices">
+<% for(const option of f.options) { %><label><input class="form-check-input" type="<%= f.type %>" name="<%= n %>" value="<%= option %>" <%= (Array.isArray(val) ? val.includes(option) : val===option) ? 'checked' : '' %>><%= option %></label><% } %>
+</div></fieldset><% } else if(n==='terms') { %><label class="terms"><input class="form-check-input" type="checkbox" name="terms" value="accepted" aria-describedby="terms-error" <%= val==='accepted'?'checked':'' %>> <%= f.label %></label>
+<% } else if(n==='portfolio') { %>
+<div class="form-floating"><input class="form-control" type="url" name="portfolio" id="portfolio" value="<%= val %>" placeholder="<%= f.placeholder %>" maxlength="<%= f.max %>" aria-describedby="portfolio-error"><label for="portfolio">Portfolio URL (optional)</label></div>
+<% } else { %>
+<label for="<%= n %>"><span <%= n==='focus'?'id=focusLabel':'' %>><%= f.label %></span><% if(f.track){ %> <small>(<%= f.track %>)</small><% } %><% if(n==='specialization'){ %> <small>(except Diploma and Other)</small><% } %> <% if(f.optional) { %><small>(optional)</small><% } %></label>
+<% if(f.options){ %><select class="form-select" name="<%= n %>" id="<%= n %>" required aria-describedby="<%= n %>-error"><option value="">Select an option</option><% for(const option of f.options){ %><option <%= val===option?'selected':'' %>><%= option %></option><% } %></select>
+<% } else if(f.type==='textarea'){ %><textarea class="form-control" name="<%= n %>" id="<%= n %>" required minlength="20" maxlength="500" rows="4" placeholder="<%= f.placeholder %>" aria-describedby="motivation-hint motivation-error"><%= val %></textarea><small id="motivation-hint">20–500 characters <span id="chars"></span><progress hidden id="charProgress" max="500" value="0" aria-label="Motivation length"></progress></small>
+<% } else { %><div class="input-group"><% if(n==="email"){ %><span class="input-group-text" aria-hidden="true">@</span><% } %><input class="form-control" name="<%= n %>" id="<%= n %>" type="<%= f.type || 'text' %>" placeholder="<%= f.placeholder %>" value="<%= val %>" maxlength="<%= f.max %>" minlength="<%= f.min || 0 %>" <%= required?'required':'' %>  <% if(n==='hours'){ %>min="1" max="40" step="1"<% } %> aria-describedby="<%= n %>-error"></div><% } %>
+<% } %><small class="error" id="<%= n %>-error" aria-live="polite"><%= errors[n] || '' %></small>
+<% if(n==='semester'){ %><noscript><small>Maximum semesters by course: BSc, BTech / BE and BA / BFA 8; BCA and Diploma 6; MSc / MCA 4; Other 12.</small></noscript><% } %>
+<% if(n==='skills'){ %><noscript><details><summary>Available skills by domain</summary><ul><% for(const [name] of catalog){ %><li><%= name %> ? <%= skillsFor(name).join(', ') %></li><% } %></ul></details></noscript><% } %>
+<% if(n==='password'){ %><noscript><p>Use 12?128 characters including uppercase, lowercase, a digit and a special character. Avoid common passwords and repeated patterns.</p></noscript><% } %>
+<% if(f.type==='password'){ %><button type="button" hidden class="link-button visibility" aria-controls="<%= n %>" aria-pressed="false">Show <%= f.label.toLowerCase() %></button><% } %>
+<% if(n==='password'){ %><div id="strength" hidden><div class="segments" aria-hidden="true"><i></i><i></i><i></i><i></i></div><output id="strengthLabel"></output><ul id="checklist"></ul></div><% } %></div><% } %></div></section><% } %>
+<div class="actions"><button type="reset" class="secondary">Reset form</button><button type="button" hidden id="previous" class="secondary">Previous step</button><button type="button" hidden id="next" class="primary">Next step</button><button class="primary" type="submit">Submit registration →</button></div>
+</form></div>

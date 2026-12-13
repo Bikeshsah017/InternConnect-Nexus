@@ -1,0 +1,5 @@
+<%- include('partials/header', { title: 'Registration confirmed' }) %>
+<main class="wrap receipt panel" id="main"><span class="success" aria-hidden="true">✓</span><p class="eyebrow">REGISTRATION CONFIRMED</p>
+<h1>You're registered, <%= record.fullName %>.</h1><p>Your fictional applicant profile is available for this server session.</p>
+<dl><% for(const [key,value] of Object.entries({'Registration ID':record.publicId,'Registered on':dateLabel(record.createdAt),'Internship domain':record.domain,'Technical skills':record.skills.join(', '),'Experience':record.experience,'Schedule':record.duration + ' · ' + record.hours + ' hours/week · ' + record.mode,'Education':record.course + ' · ' + record.college,'Motivation':record.motivation})) { %><div><dt><%= key %></dt><dd><%= value %></dd></div><% } %></dl>
+<div class="actions"><a href="/" class="secondary">Back to home</a><a href="/registration" class="secondary">Register another applicant</a><a href="/dashboard" class="primary">View dashboard →</a></div></main><%- include('partials/footer') %>
